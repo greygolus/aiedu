@@ -1,0 +1,319 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.deck{width:100%;background:#0d0f14;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.slide{display:none;min-height:480px;padding:44px 52px;flex-direction:column;justify-content:center;position:relative}
+.slide.active{display:flex}
+.sn{position:absolute;top:18px;right:22px;font-size:11px;color:#4a5070;letter-spacing:0.08em;font-family:var(--font-sans)}
+.tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;letter-spacing:0.06em;margin-bottom:16px;align-self:flex-start}
+.tb{background:#0C447C;color:#85B7EB}
+.ta{background:#633806;color:#EF9F27}
+.tg{background:#27500A;color:#97C459}
+.tp{background:#3C3489;color:#AFA9EC}
+.tt{background:#085041;color:#5DCAA5}
+.ey{font-size:12px;color:#4a5070;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;font-family:var(--font-sans)}
+h1{font-size:40px;font-weight:500;color:#e0e4f0;line-height:1.15;margin-bottom:10px;font-family:var(--font-sans)}
+h2{font-size:28px;font-weight:500;color:#e0e4f0;line-height:1.2;margin-bottom:10px;font-family:var(--font-sans)}
+.sub{font-size:14px;color:#7a82a0;line-height:1.6;font-family:var(--font-sans)}
+.bq{font-size:24px;font-weight:500;color:#e0e4f0;line-height:1.4;border-left:3px solid #378ADD;padding-left:18px;margin:14px 0;font-family:var(--font-sans)}
+.div{width:36px;height:2px;background:#378ADD;margin:12px 0}
+.div.a{background:#EF9F27}
+.div.g{background:#97C459}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.card{background:#13161e;border:0.5px solid #2a2f3f;border-radius:var(--border-radius-lg);padding:16px 18px}
+.card h4{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;font-weight:500;font-family:var(--font-sans)}
+.card.b h4{color:#85B7EB}.card.a h4{color:#EF9F27}.card.g h4{color:#97C459}.card.p h4{color:#AFA9EC}.card.t h4{color:#5DCAA5}
+ul.pts{list-style:none;padding:0}
+ul.pts li{font-size:12px;color:#b0b8d0;line-height:1.55;padding:4px 0;border-bottom:0.5px solid #1e2230;display:flex;gap:7px;align-items:flex-start;font-family:var(--font-sans)}
+ul.pts li:last-child{border-bottom:none}
+ul.pts li::before{content:"—";color:#3a4060;flex-shrink:0;margin-top:1px}
+ul.pts.do li::before{content:"✓";color:#97C459;flex-shrink:0}
+ul.pts.dn li::before{content:"✗";color:#E24B4A;flex-shrink:0}
+.hb{background:#0d1020;border:0.5px solid #1e2a40;border-radius:var(--border-radius-lg);padding:16px 20px;margin:12px 0}
+.hb p{font-size:14px;color:#b0c8e0;line-height:1.7;font-family:var(--font-sans)}
+.pb{background:#060810;border:0.5px solid #2a2f3f;border-radius:var(--border-radius-md);padding:12px 16px;font-family:var(--font-mono);font-size:11px;line-height:1.75;color:#c0d0f0;white-space:pre-wrap;margin:10px 0}
+.v{color:#EF9F27}
+.pc{font-size:11px;color:#4a5070;font-style:italic;margin-top:2px;font-family:var(--font-sans)}
+.wd{background:#0a1018;border:0.5px solid #1a2a3a;border-radius:var(--border-radius-md);padding:10px 14px;margin-top:6px}
+.wd p{font-size:11px;color:#7a9ac0;line-height:1.5;font-family:var(--font-sans)}
+.wd strong{color:#85B7EB;font-weight:500}
+.ttag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-right:3px;margin-bottom:6px;font-weight:500;font-family:var(--font-sans)}
+.tc{background:#0d1a0d;color:#97C459;border:0.5px solid #27500A}
+.tf{background:#0d1220;color:#85B7EB;border:0.5px solid #0C447C}
+.tv{background:#1a0d1a;color:#AFA9EC;border:0.5px solid #3C3489}
+.tca{background:#1a120d;color:#EF9F27;border:0.5px solid #633806}
+.tn{background:#0d1a18;color:#5DCAA5;border:0.5px solid #085041}
+.tw{background:#1a0d0d;color:#F09595;border:0.5px solid #791F1F}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sp{background:#13161e;border:0.5px solid #2a2f3f;border-radius:var(--border-radius-md);padding:10px 14px}
+.sp .ss{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:500;margin-bottom:3px;font-family:var(--font-sans)}
+.sp .sk{font-size:11px;color:#7a82a0;line-height:1.4;font-family:var(--font-sans)}
+.sp.b .ss{color:#85B7EB}.sp.p .ss{color:#AFA9EC}.sp.a .ss{color:#EF9F27}.sp.g .ss{color:#97C459}.sp.t .ss{color:#5DCAA5}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ic{background:#13161e;border:0.5px solid #2a2f3f;border-radius:var(--border-radius-md);padding:10px 12px}
+.ic .il{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;font-weight:500;margin-bottom:4px;font-family:var(--font-sans)}
+.ic p{font-size:11px;color:#7a82a0;line-height:1.4;font-family:var(--font-sans)}
+.tl{display:flex;gap:0;margin-top:16px}
+.tli{flex:1;padding:12px;border-top:2px solid #2a2f3f}
+.tli.on{border-top-color:#378ADD}
+.tli h4{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#85B7EB;margin-bottom:4px;font-weight:500;font-family:var(--font-sans)}
+.tli p{font-size:11px;color:#7a82a0;line-height:1.4;font-family:var(--font-sans)}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#0a0c12;border-top:0.5px solid #1e2230}
+.nav button{background:#13161e;border:0.5px solid #2a2f3f;color:#b0b8d0;padding:5px 14px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;font-family:var(--font-sans)}
+.nav button:hover{background:#1a1e28;color:#e0e4f0}
+.nav button:disabled{opacity:0.3;cursor:default}
+.prg{flex:1;height:3px;background:#1e2230;border-radius:99px;overflow:hidden}
+.prf{height:100%;background:#378ADD;border-radius:99px;transition:width 0.2s}
+.sl{font-size:11px;color:#4a5070;font-family:var(--font-sans);white-space:nowrap}
+</style>
+<div class="deck">
+
+<div class="slide active" id="s1"><div class="sn">1/22</div>
+  <div class="ey">A presentation by Grey Golus</div>
+  <h1>AI in the<br><span style="color:#85B7EB">classroom</span></h1>
+  <div class="div"></div>
+  <p class="sub">How to use AI to learn better, build more, and make your life easier</p>
+</div>
+
+<div class="slide" id="s2"><div class="sn">2/22</div>
+  <div class="tag ta">live demo</div>
+  <h2>Watch this first.</h2>
+  <div class="hb"><p>No explanation. Just watch what happens when you type one sentence into a chat window.</p></div>
+  <p class="sub" style="margin-top:12px">One prompt. A project plan, parts list, wiring guide, spreadsheet, email, and working code — all in under 60 seconds.</p>
+</div>
+
+<div class="slide" id="s3"><div class="sn">3/22</div>
+  <div class="bq">How long would that have taken to do manually?</div>
+  <p class="sub" style="margin-top:16px">That's not magic. That's knowing how to ask the right question.</p>
+  <div class="div" style="margin-top:20px"></div>
+  <p class="sub">Today we're going to talk about how to use it so it actually makes you smarter, not just faster.</p>
+</div>
+
+<div class="slide" id="s4"><div class="sn">4/22</div>
+  <div class="tag tb">context</div>
+  <h2>You're already using it.</h2>
+  <p class="sub" style="margin-bottom:14px">Before AI there was Chegg, SparkNotes, answer keys, older siblings. There has always been a shortcut. AI is just a much more powerful one.</p>
+  <div class="cols">
+    <div class="card b"><h4>Before</h4><ul class="pts"><li>Look up an answer</li><li>Copy a summary</li><li>Find an old test</li></ul></div>
+    <div class="card a"><h4>Now</h4><ul class="pts"><li>Generate a full essay</li><li>Solve a whole problem set</li><li>Get a personal tutor at 2am</li></ul></div>
+  </div>
+</div>
+
+<div class="slide" id="s5"><div class="sn">5/22</div>
+  <div class="tag ta">the real question</div>
+  <h2>Are you building the skill<br>or bypassing it?</h2>
+  <div class="div a"></div>
+  <p class="sub" style="margin-bottom:14px">AI is most powerful when it's <span style="color:#EF9F27">amplifying a skill you already have</span>, not replacing one you haven't built yet.</p>
+  <div class="hb"><p>By 11th grade you've written enough outlines that structure comes naturally. At that point using AI to organize an essay isn't cheating — you already have the skill. AI makes you faster at something you already understand. The problem is using AI before that skill exists.</p></div>
+</div>
+
+<div class="slide" id="s6"><div class="sn">6/22</div>
+  <div class="tag tb">skills</div>
+  <h2>What school is actually teaching you</h2>
+  <p class="sub" style="margin-bottom:12px">Every subject is less about the topic and more about the skills built through it.</p>
+  <div class="sg">
+    <div class="sp b"><div class="ss">Math</div><div class="sk">Pattern recognition, logic, applied memorization</div></div>
+    <div class="sp p"><div class="ss">English</div><div class="sk">Communication, analytical thinking, thoughts to words</div></div>
+    <div class="sp a"><div class="ss">History</div><div class="sk">Multi-source analysis, forming opinions from evidence, current events</div></div>
+    <div class="sp g"><div class="ss">Science</div><div class="sk">Scientific method, data interpretation, research skills</div></div>
+    <div class="sp t"><div class="ss">STEAM</div><div class="sk">Creative ambition, design thinking, building things</div></div>
+    <div class="sp b"><div class="ss">All subjects</div><div class="sk">AI works best when you already know the subject well</div></div>
+  </div>
+</div>
+
+<div class="slide" id="s7"><div class="sn">7/22</div>
+  <div class="tag tb">toolbox</div>
+  <h2>Claude isn't just a chatbot.<br>It's a toolbox.</h2>
+  <p class="sub" style="margin-bottom:12px">Most people use it like a search engine. The people who get real results use it as a tool that does actual things.</p>
+  <div class="ig">
+    <div class="ic"><div class="il" style="color:#97C459">Code</div><p>Writes and runs real code — Python, JS, anything</p></div>
+    <div class="ic"><div class="il" style="color:#85B7EB">Files</div><p>Creates spreadsheets, PDFs, docs you can download</p></div>
+    <div class="ic"><div class="il" style="color:#AFA9EC">Visualize</div><p>Interactive charts, simulations, diagrams live in chat</p></div>
+    <div class="ic"><div class="il" style="color:#EF9F27">Calendar</div><p>Reads your schedule and builds plans around it</p></div>
+    <div class="ic"><div class="il" style="color:#5DCAA5">Notion</div><p>Writes directly to your notes and databases</p></div>
+    <div class="ic"><div class="il" style="color:#F09595">Web</div><p>Searches the internet and synthesizes real information</p></div>
+  </div>
+</div>
+
+<div class="slide" id="s8"><div class="sn">8/22</div>
+  <div class="tag tg">science / physics</div>
+  <h2>Visualize what you're studying</h2>
+  <div><span class="ttag tc">code</span><span class="ttag tv">interactive viz</span></div>
+  <div class="pb">I'm studying <span class="v">[concept — e.g. wave interference / projectile motion]</span>.
+Build me an interactive simulation where I can adjust
+the variables and see how the output changes in real time.
+Label everything clearly so I understand what each variable does.</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Claude writes and runs the code, renders an interactive widget with sliders and a live graph right in chat. Drag a slider, the simulation updates. Better than any textbook diagram.</p></div>
+</div>
+
+<div class="slide" id="s9"><div class="sn">9/22</div>
+  <div class="tag tg">lab / data</div>
+  <h2>Turn lab data into a real analysis</h2>
+  <div><span class="ttag tc">code</span><span class="ttag tf">Excel file</span><span class="ttag tv">charts</span></div>
+  <div class="pb">Here's my lab data: <span class="v">[paste your numbers]</span>
+We were measuring <span class="v">[what you measured]</span>.
+1. Plot the data with a best-fit line and R² value
+2. Calculate percent error vs the theoretical value
+3. Write a 2-paragraph analysis of what the data shows
+4. Export everything as a formatted Excel file I can submit</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Runs the stats, generates a chart, writes the analysis, creates a downloadable Excel file. You did the experiment. Claude handled the tedious math and formatting so you can focus on understanding what the data means.</p></div>
+</div>
+
+<div class="slide" id="s10"><div class="sn">10/22</div>
+  <div class="tag tp">English / writing</div>
+  <h2>Get real feedback, not a rewrite</h2>
+  <div><span class="ttag tf">annotated doc</span><span class="ttag tv">structure diagram</span></div>
+  <div class="pb">Here's my essay draft: <span class="v">[paste essay]</span>
+The prompt was: <span class="v">[paste the assignment prompt]</span>
+Do NOT rewrite anything. Instead:
+1. Build a visual diagram of my argument structure
+2. Identify the 3 weakest points in my argument and explain why
+3. Find anywhere I make a claim without evidence
+4. Give me a revised outline I can use for my own second draft</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Builds a visual argument map, gives surgical feedback on your logic, hands you a roadmap for revision. Your words stay yours. This is what a great writing tutor does — most students never have one.</p></div>
+</div>
+
+<div class="slide" id="s11"><div class="sn">11/22</div>
+  <div class="tag ta">history / social studies</div>
+  <h2>Research like a journalist</h2>
+  <div><span class="ttag tw">web search</span><span class="ttag tn">saves to Notion</span><span class="ttag tf">formatted doc</span></div>
+  <div class="pb">I'm writing a paper on <span class="v">[topic / event]</span>.
+1. Search for 4-5 credible sources and summarize each —
+   what it argues, what evidence it uses, what bias it might have
+2. Find where these sources agree and contradict each other
+3. List the 3 strongest arguments from different perspectives
+4. Save all of this as a research notes page in my Notion</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Real web searches, source synthesis with bias analysis, argument landscape mapped, saved to Notion. You still write the paper. But you just saved 3 hours and have better sources than you'd find alone.</p></div>
+</div>
+
+<div class="slide" id="s12"><div class="sn">12/22</div>
+  <div class="tag tt">any subject — studying</div>
+  <h2>Build a study tool tailored to you</h2>
+  <div><span class="ttag tf">PDF export</span><span class="ttag tv">interactive quiz</span><span class="ttag tc">adaptive</span></div>
+  <div class="pb">I have a test on <span class="v">[subject + topics]</span> in <span class="v">[X days]</span>.
+Here's my study material: <span class="v">[paste notes]</span>
+1. Build an interactive quiz — one question at a time,
+   tell me if I'm right and explain why
+2. Track everything I get wrong
+3. After 20 questions generate 10 more on my weak areas
+4. Export the full question bank as a PDF</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Live interactive quiz from your actual notes, tracks wrong answers, adapts to weak spots, exports a custom PDF. Personalized tutoring that would cost $50/hour from a human.</p></div>
+</div>
+
+<div class="slide" id="s13"><div class="sn">13/22</div>
+  <div class="tag tb">STEAM / maker</div>
+  <h2>Build something you couldn't before</h2>
+  <div><span class="ttag tc">writes real code</span><span class="ttag tf">exports files</span><span class="ttag tn">project plan</span></div>
+  <div class="pb">I want to build <span class="v">[your project idea — be specific]</span>.
+I have: <span class="v">[your hardware/tools]</span>
+My skill level: <span class="v">[beginner / some experience]</span>
+1. Tell me if this is buildable with what I have
+2. Break it into phases: design, build, test
+3. Write the code for the hardest part with comments
+4. List every part I need with real prices
+5. Save the full plan to a new Notion page</div>
+  <div class="wd"><p><strong>What actually happens:</strong> Feasibility check, working code, real parts list with prices, complete Notion project plan. The technical ceiling disappears. Your project is limited by your imagination and how well you describe what you want — which is exactly the skill worth building.</p></div>
+</div>
+
+<div class="slide" id="s14"><div class="sn">14/22</div>
+  <div class="tag ta">daily life</div>
+  <h2>Automate the stuff that eats your time</h2>
+  <div class="cols">
+    <div>
+      <p style="font-size:11px;color:#EF9F27;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;font-family:var(--font-sans);font-weight:500">Study schedule from syllabus</p>
+      <div class="pb" style="font-size:10px">Here's my syllabus: <span class="v">[paste it]</span>
+Build a study schedule working
+backwards from every deadline.
+Add to my Google Calendar and flag
+anything with less than 3 days prep.</div>
+    </div>
+    <div>
+      <p style="font-size:11px;color:#EF9F27;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;font-family:var(--font-sans);font-weight:500">Weekly brain dump</p>
+      <div class="pb" style="font-size:10px">Here's everything on my mind:
+<span class="v">[just talk, dump it all]</span>
+Sort into: urgent this week,
+important but not urgent,
+ideas to revisit. Save to Notion.
+Tell me what to do first.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s15"><div class="sn">15/22</div>
+  <div class="tag tg">the key skill</div>
+  <h2>The more specific you are,<br>the more useful it gets.</h2>
+  <div class="div g"></div>
+  <div style="background:#0d1a0d;border:0.5px solid #27500A;border-radius:var(--border-radius-lg);padding:16px 20px;margin-top:10px">
+    <p style="font-size:13px;color:#b0d0b0;line-height:1.7;font-family:var(--font-sans)">
+      Vague: <span style="color:#7a82a0">"Help me with my history essay"</span><br>
+      Specific: <span style="color:#97C459">"I'm writing about the causes of WW1. Search for 3 sources with different perspectives, summarize each one's argument and bias, then map where they agree and disagree so I can build my own thesis."</span><br><br>
+      The second prompt produces something you can use. The gap is your ability to describe what you want — and that gets better every time you try.
+    </p>
+  </div>
+</div>
+
+<div class="slide" id="s16"><div class="sn">16/22</div>
+  <div class="tag tb">guardrails</div>
+  <div class="cols">
+    <div class="card g"><h4>Do</h4><ul class="pts do"><li>Use AI to understand concepts</li><li>Ask for feedback on work you've done</li><li>Organize thoughts before writing</li><li>Ask it to quiz you</li><li>Build tools tailored to your life</li></ul></div>
+    <div class="card" style="border-color:#3f1515"><h4 style="color:#E24B4A">Don't</h4><ul class="pts dn"><li>Submit AI-written work as yours</li><li>Get answers without understanding why</li><li>Skip the thinking step entirely</li><li>Treat AI output as fact without checking</li><li>Let it replace the struggle that builds skills</li></ul></div>
+  </div>
+</div>
+
+<div class="slide" id="s17"><div class="sn">17/22</div>
+  <div class="tag ta">activity</div>
+  <h2>Do this right now.</h2>
+  <div class="hb"><p>Open Claude on your phone. Tap the microphone. Say your homework assignments out loud — every subject, every due date you know.</p></div>
+  <div class="tl" style="margin-top:16px">
+    <div class="tli on"><h4>Step 1</h4><p>Open Claude, tap mic</p></div>
+    <div class="tli on"><h4>Step 2</h4><p>List every assignment and due date</p></div>
+    <div class="tli on"><h4>Step 3</h4><p>Get an organized priority list back</p></div>
+    <div class="tli on"><h4>Done</h4><p>30 seconds. Mental load gone.</p></div>
+  </div>
+</div>
+
+<div class="slide" id="s18"><div class="sn">18/22</div>
+  <div class="tag tb">the bigger picture</div>
+  <h2>You're the first generation<br>who has to figure this out.</h2>
+  <div class="div"></div>
+  <p class="sub" style="margin-bottom:14px">The same way kids taught their parents how to use the internet, students are leading the transition into AI. Your teachers are watching you figure this out in real time.</p>
+  <div class="hb"><p>The students who learn to communicate clearly with AI right now are going to be ahead of everyone who figures it out later. That skill compounds.</p></div>
+</div>
+
+<div class="slide" id="s19"><div class="sn">19/22</div>
+  <div class="tag tg">wrap up</div>
+  <h2>Three things to remember</h2>
+  <div class="card g" style="margin-bottom:10px"><h4>1. Communicate clearly</h4><p style="font-size:12px;color:#b0b8d0;margin-top:4px;font-family:var(--font-sans)">The most important skill is being able to describe what you want. Practice that every time you use AI.</p></div>
+  <div class="card b" style="margin-bottom:10px"><h4>2. AI as thinking partner, not answer machine</h4><p style="font-size:12px;color:#b0b8d0;margin-top:4px;font-family:var(--font-sans)">Use it to go deeper, not to skip the thinking step. The struggle builds the skill.</p></div>
+  <div class="card a"><h4>3. Start today</h4><p style="font-size:12px;color:#b0b8d0;margin-top:4px;font-family:var(--font-sans)">Ask Claude to help you with one real thing before you leave the building.</p></div>
+</div>
+
+<div class="slide" id="s20"><div class="sn">20/22</div>
+  <div class="ey">AI in education — student version</div>
+  <h1 style="font-size:34px">Questions?</h1>
+  <div class="div"></div>
+  <p class="sub">greygolus.com</p>
+</div>
+
+<div class="nav">
+  <button id="prev" onclick="go(-1)" disabled>Back</button>
+  <div class="prg"><div class="prf" id="pb" style="width:5%"></div></div>
+  <span class="sl" id="lbl">Intro</span>
+  <button id="nxt" onclick="go(1)">Next</button>
+</div>
+</div>
+
+<script>
+var c=1,t=20;
+var lb=["Intro","Live demo","The wow moment","Already using it","Build skills or bypass them","What school teaches","Claude is a toolbox","Science — visualize","Lab data analysis","Writing feedback","History research","Study tool builder","STEAM projects","Daily life automation","The key skill","Guardrails","Activity","The bigger picture","Wrap up","Questions"];
+function go(d){
+  document.getElementById('s'+c).classList.remove('active');
+  c=Math.max(1,Math.min(t,c+d));
+  document.getElementById('s'+c).classList.add('active');
+  document.getElementById('pb').style.width=(c/t*100).toFixed(1)+'%';
+  document.getElementById('lbl').textContent=lb[c-1];
+  document.getElementById('prev').disabled=c===1;
+  document.getElementById('nxt').disabled=c===t;
+}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+</script>
